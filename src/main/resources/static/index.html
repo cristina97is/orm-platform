@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>ORM Academy — учебная платформа</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=Manrope:wght@500;600;700;800&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css?v=7">
+</head>
+<body>
+  <div id="loadingBar" class="loading-bar" role="progressbar" aria-label="Загрузка данных" hidden></div>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="/">
+        <span class="brandmark" aria-hidden="true"><svg viewBox="0 0 36 36"><path d="M7 18 18 7l11 11-11 11Z M12 18l6-6 6 6-6 6Z" fill="none" stroke="currentColor" stroke-width="2.5"/></svg></span>
+        <span class="brandtext">ORM<span class="brand-period">.</span>ACADEMY<small>Школа backend-разработки</small></span>
+      </a>
+
+      <div class="sidebar-block">
+        <p class="nav-caption">WORKSPACE / 01</p>
+        <nav aria-label="Разделы">
+          <button data-tab="courses" class="active" aria-current="page"><span class="nav-icon" aria-hidden="true">01</span><span>Каталог курсов</span></button>
+          <button data-tab="learning"><span class="nav-icon" aria-hidden="true">02</span><span>Моё обучение</span></button>
+          <button data-tab="admin"><span class="nav-icon" aria-hidden="true">03</span><span>Управление данными</span></button>
+        </nav>
+      </div>
+
+      <div class="sidebar-note">
+        <span class="status-dot"></span>
+        <div>
+          <strong>Учебная среда</strong>
+          <small>Spring Boot · Hibernate · PostgreSQL</small>
+        </div>
+      </div>
+    </aside>
+
+    <main class="content">
+      <header class="topbar">
+        <div class="breadcrumbs"><span class="breadcrumb-root">Платформа</span><span class="breadcrumb-slash">/</span><span id="crumb">Каталог курсов</span></div>
+        <button class="secondary refresh-button" id="refresh"><span class="refresh-glyph" aria-hidden="true">↻</span> Обновить</button>
+      </header>
+
+      <div id="notice" role="status" aria-live="polite"></div>
+
+      <section id="courses" class="tab">
+        <section class="hero" aria-labelledby="heroTitle">
+          <div class="hero-cloud-bg" aria-hidden="true">
+            <svg class="cloud-svg" viewBox="0 0 900 560" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <radialGradient id="warm" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(290 282) rotate(23) scale(214 165)">
+                  <stop stop-color="#FFD06B" stop-opacity="0.88"/>
+                  <stop offset="1" stop-color="#FFD06B" stop-opacity="0"/>
+                </radialGradient>
+                <radialGradient id="mint" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(530 254) rotate(-8) scale(254 186)">
+                  <stop stop-color="#7DE0D2" stop-opacity="0.85"/>
+                  <stop offset="1" stop-color="#7DE0D2" stop-opacity="0"/>
+                </radialGradient>
+                <radialGradient id="violet" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(656 318) rotate(-18) scale(240 170)">
+                  <stop stop-color="#C8A5F2" stop-opacity="0.82"/>
+                  <stop offset="1" stop-color="#C8A5F2" stop-opacity="0"/>
+                </radialGradient>
+                <radialGradient id="whiteSoft" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(448 278) scale(220 132)">
+                  <stop stop-color="#F7F6F1" stop-opacity="0.48"/>
+                  <stop offset="1" stop-color="#F7F6F1" stop-opacity="0"/>
+                </radialGradient>
+                <filter id="blurXL" x="-25%" y="-25%" width="150%" height="150%">
+                  <feGaussianBlur stdDeviation="42"/>
+                </filter>
+                <filter id="blurSM" x="-40%" y="-40%" width="180%" height="180%">
+                  <feGaussianBlur stdDeviation="10"/>
+                </filter>
+              </defs>
+              <g filter="url(#blurXL)" opacity="0.95">
+                <ellipse cx="290" cy="282" rx="214" ry="166" fill="url(#warm)"/>
+                <ellipse cx="528" cy="255" rx="255" ry="186" fill="url(#mint)"/>
+                <ellipse cx="653" cy="321" rx="242" ry="170" fill="url(#violet)"/>
+                <ellipse cx="442" cy="284" rx="221" ry="133" fill="url(#whiteSoft)"/>
+              </g>
+              <g filter="url(#blurSM)" opacity="0.92">
+                <circle cx="232" cy="197" r="13" fill="#FFF4C8"/>
+                <circle cx="318" cy="222" r="11" fill="#FFD06B"/>
+                <circle cx="388" cy="352" r="15" fill="#FAE792"/>
+                <circle cx="496" cy="208" r="13" fill="#90E6D8"/>
+                <circle cx="563" cy="295" r="15" fill="#7DE0D2"/>
+                <circle cx="660" cy="246" r="16" fill="#D9B9FF"/>
+                <circle cx="712" cy="328" r="12" fill="#C8A5F2"/>
+                <circle cx="610" cy="367" r="11" fill="#F9F3FF"/>
+              </g>
+              <g class="cloud-particles" opacity="0.8">
+                <circle cx="208" cy="266" r="4.5" fill="#F7F6F1"/>
+                <circle cx="238" cy="305" r="3.4" fill="#FFE7AB"/>
+                <circle cx="278" cy="242" r="3.2" fill="#FFD06B"/>
+                <circle cx="332" cy="314" r="3" fill="#FFE8AE"/>
+                <circle cx="377" cy="277" r="3.8" fill="#FCF4CF"/>
+                <circle cx="426" cy="240" r="3.3" fill="#99E7DB"/>
+                <circle cx="461" cy="326" r="4.2" fill="#B7F0E7"/>
+                <circle cx="514" cy="274" r="3.1" fill="#89E0D3"/>
+                <circle cx="549" cy="228" r="3.5" fill="#7DE0D2"/>
+                <circle cx="582" cy="338" r="3.9" fill="#C8A5F2"/>
+                <circle cx="627" cy="290" r="3.2" fill="#E0C4FF"/>
+                <circle cx="684" cy="264" r="4" fill="#D8BCFF"/>
+                <circle cx="728" cy="301" r="3.4" fill="#F5EEFF"/>
+                <circle cx="640" cy="377" r="3" fill="#FFF7DE"/>
+                <circle cx="352" cy="383" r="3.4" fill="#DDFCF5"/>
+                <circle cx="289" cy="352" r="2.8" fill="#F7F6F1"/>
+                <circle cx="448" cy="178" r="2.7" fill="#F7F6F1"/>
+              </g>
+            </svg>
+          </div>
+          <div class="hero-copy">
+            <div class="hero-kicker"><span class="live-dot"></span> ОБРАЗОВАТЕЛЬНАЯ ПЛАТФОРМА / JAVA</div>
+            <h1 id="heroTitle">От первой<br>строки кода<br><em>до архитектуры приложения.</em></h1>
+            <p>Практический маршрут по Java, Hibernate, Spring Data JPA и PostgreSQL — от первых сущностей до проектирования устойчивой структуры приложения.</p>
+            <div class="hero-actions"><button id="heroCatalog" class="accent-button">Выбрать курс <span aria-hidden="true">↗</span></button><button id="startLearning" class="text-button">Моё обучение <span aria-hidden="true">→</span></button></div>
+          </div>
+          <div class="art-frame hero-window" aria-hidden="true">
+            <div class="art-windowbar"><span>orm.academy / architecture.map</span><span>— &nbsp; □ &nbsp; ×</span></div>
+            <div class="art-stage cloud-stage">
+              <span class="art-word">DATA<br>CLOUD</span>
+              <div class="window-note">
+                <small>LEARNING FLOW</small>
+                <strong>Entity → Repository → Service → DB</strong>
+                <p>Наглядная карта обучения вместо абстрактной фигуры — шаг за шагом к архитектуре приложения.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+        <section class="overview" aria-label="Обзор платформы"><div class="overview-label"><span class="index-label">01 / ПЛАТФОРМА</span><strong>В вашем пространстве</strong></div><div class="metrics" id="metrics" aria-label="Статистика платформы"></div></section>
+        <div class="section-header" id="catalogHeading"><div><p class="eyebrow subtle">02 / УЧЕБНЫЕ ПРОГРАММЫ</p><h2>Каталог курсов</h2></div><label class="catalog-search"><span aria-hidden="true">⌕</span><input id="courseSearch" type="search" placeholder="Найти курс" aria-label="Найти курс"></label></div>
+        <div id="courseList" class="cards"></div>
+                <div id="structure" tabindex="-1"></div>
+        <section class="lab-section"><div><p class="eyebrow subtle">03 / ИНТЕРАКТИВНАЯ ПРАКТИКА</p><h2>Как устроен ORM?</h2><p class="muted">Переключайте представления одного объекта: Java, SQL и строка таблицы.</p></div><div class="lab" aria-label="Интерактивный пример ORM">
+            <div class="lab-top"><span><i></i> ORM / MINI LAB</span><span>01 — 03</span></div>
+            <div class="lab-heading">Один объект.<br><em>Три представления.</em></div>
+            <div class="lab-tabs" role="group" aria-label="Представление данных"><button type="button" data-lab="java" aria-pressed="true">Java</button><button type="button" data-lab="sql" aria-pressed="false">SQL</button><button type="button" data-lab="row" aria-pressed="false">Таблица</button></div>
+            <div class="lab-output" id="labOutput" aria-live="polite"></div>
+            <div class="lab-footer"><span id="labCaption">Учебный пример · без изменения базы</span><button type="button" id="labNext" aria-label="Следующее представление">→</button></div>
+          </div></section>
+      </section>
+
+      <section id="learning" class="tab" hidden>
+        <div class="page-heading">
+          <p class="eyebrow subtle">02 / ЛИЧНЫЙ КАБИНЕТ</p>
+          <h1>Моё обучение</h1>
+          <p class="muted">Ваши курсы, практические работы и результаты. Двигайтесь в своём темпе.</p>
+        </div>
+
+        <article class="soft-panel student-picker">
+          <label>Учебный профиль<select id="student"></select></label>
+          <span class="muted">Демонстрационный профиль · без авторизации.</span>
+        </article>
+
+        <div class="learning-summary" id="learningSummary" aria-live="polite"></div>
+        <div id="nextStep" class="next-step" hidden></div>
+        <div class="columns learning-grid">
+          <article class="soft-panel">
+            <span class="section-number">01 / УЧЕБНЫЙ ПЛАН</span>
+            <h3>Запись на курс</h3>
+            <label>Курс<select id="enrollCourse"></select></label>
+            <div class="actions"><button id="enroll">Записаться</button><button class="secondary" id="unenroll">Отписаться</button></div>
+            <hr>
+            <h3>Мои курсы и статистика</h3>
+            <button class="secondary" id="stats">Показать статистику</button>
+            <div id="studentStats" class="result-area"></div>
+          </article>
+
+          <article class="soft-panel">
+            <span class="section-number">02 / ПРАКТИКА</span>
+            <h3>Домашнее задание</h3>
+            <label>Задание<select id="assignment"></select></label>
+            <label>Решение<textarea id="solution" rows="4" placeholder="Введите текст решения"></textarea></label>
+            <button id="submitWork">Отправить решение</button>
+            <hr>
+            <h3>Мои работы</h3>
+            <button class="secondary" id="work">Показать работы</button>
+            <div id="workList" class="result-area"></div>
+          </article>
+        </div>
+
+        <article class="soft-panel">
+          <span class="section-number">03 / ПРОВЕРКА ЗНАНИЙ</span>
+          <h3>Проверка знаний</h3>
+          <label>Тест<select id="quiz"></select></label>
+          <button id="loadQuiz">Открыть тест</button>
+          <form id="quizForm"></form>
+          <pre id="quizResult"></pre>
+        </article>
+      </section>
+
+      <section id="admin" class="tab" hidden>
+        <div class="page-heading">
+          <p class="eyebrow subtle">03 / УПРАВЛЕНИЕ</p>
+          <h1>Управление данными</h1>
+          <p class="muted">Курсы, пользователи, учебные материалы и оценки.</p>
+        </div>
+
+        <p class="info-note"><span class="live-dot"></span> Учебный режим · доступ без аутентификации.</p>
+        <div class="admin-grid">
+          <article class="soft-panel">
+            <div class="panel-title"><h3>Справочники и записи</h3><span id="rowCount" class="chip"></span></div>
+            <label>Раздел<select id="resource"></select></label>
+            <div id="resourceGroups" class="resource-groups"></div>
+            <label>Поиск<input id="recordSearch" type="search" placeholder="Название, имя или ID"></label>
+            <div class="actions"><button class="secondary" id="list">Обновить список</button><button id="newRecord">+ Новая запись</button></div>
+            <div id="rows" class="records"></div>
+          </article>
+          <article class="soft-panel">
+            <div class="panel-title"><h3 id="editorTitle">Новая запись</h3><span id="editorBadge" class="chip">Создание</span></div>
+            <input id="recordId" type="hidden">
+            <form id="recordForm"><div id="recordFields"></div></form>
+            <div class="actions"><button id="create">Создать</button><button id="update" class="secondary">Сохранить изменения</button><button id="remove" class="danger">Удалить</button></div>
+            <details class="technical"><summary>REST API · JSON запроса и ответа</summary><label>JSON запроса<textarea id="payload" rows="7" spellcheck="false"></textarea></label><button class="secondary" id="applyJson">Применить JSON к форме</button><pre id="adminResult"></pre></details>
+          </article>
+        </div>
+        <article class="soft-panel">
+          <h3>Оценивание решения преподавателем</h3>
+          <div class="columns compact-columns">
+            <label>Работа студента<select id="gradeId"></select></label>
+            <label>Преподаватель<select id="teacher"></select></label>
+            <label>Балл<input id="score" type="number" min="0"></label>
+            <label>Комментарий<input id="feedback"></label>
+          </div>
+          <button id="grade">Выставить оценку</button>
+        </article>
+      </section>
+
+      <footer class="footer">
+        <span>ORM Academy</span>
+        <span>Учебный проект · Spring Boot · Hibernate · PostgreSQL · REST API</span>
+      </footer>
+    </main>
+  </div>
+
+  <script src="/app.js?v=6" defer></script>
+</body>
+</html>
